@@ -7,7 +7,8 @@ redirect_from:
   - /about.html
 ---
 
-Hello! My name is Shirsha Mukherjee. I am currently a 3rd year undergraduate student at the University of Oklahoma. I'm studying Math & Physics, and I also love language & music. In the future, I hope to pursue a PhD in physics, but I am still searching for which branch.
+Hello! My name is Shirsha Mukherjee. I am an undergraduate student at the University of Oklahoma studying Math & Physics, and I also love language & music.  My research background spans gravitational-wave astrophysics, computational modeling, and experimental applied physics/materials science. I am preparing to apply to PhD programs in physics and applied physics, with interests in materials, devices, photonics, and quantitative approaches to physical systems.
+
 
 At the University of Oklahoma, I have been heavily involved in [President's Community Scholars](https://www.ou.edu/pcs)- a leadership program for undergraduates. You can contact me for more information about that. If you're ever near Oklahoma, stop by the university! You won't regret it.
 
