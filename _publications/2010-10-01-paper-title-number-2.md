@@ -2,7 +2,10 @@
 title: "Quantification of monodisperse and biocompatible gold nanoparticles by single-particle ICP-MS"
 collection: publications
 category: manuscripts
-permalink: /publication/2010-10-01-paper-title-number-2
+display_order: 2
+permalink: /publication/monodisperse-gold-nanoparticles/
+redirect_from:
+  - /publication/2010-10-01-paper-title-number-2
 excerpt: 'This paper is about how different synthesizing methods of gold-nanoparticles (AuNPs) can lead to different distributions of size per cluster. This is especially important in the context of building more complex superstructure.'
 date: 2023-1-20
 venue: 'Analytical and Bioanalytical Chemistry'
