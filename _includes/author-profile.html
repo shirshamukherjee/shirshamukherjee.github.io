@@ -18,7 +18,12 @@
     	<img src="{{ author.avatar | prepend: "/images/" | prepend: base_path }}" class="author__avatar" alt="{{ author.name }}"  fetchpriority="high" />
     {% endif %}
     {% if page.layout == 'home' %}
-      <canvas class="gesture" width="620" height="380" aria-hidden="true"></canvas>
+      <canvas class="gesture" width="480" height="480" aria-hidden="true"></canvas>
+      <a class="portrait-track" href="https://www.deezer.com/track/7163680"
+         aria-label="Listen to ’Tis Autumn by the Nat King Cole Trio on Deezer"
+         title="Waveform from ’Tis Autumn · Nat King Cole Trio">
+        <i class="fas fa-music" aria-hidden="true"></i>
+      </a>
       <button class="motion-toggle" type="button" aria-label="Pause animation" title="Pause animation" hidden><span aria-hidden="true"></span></button>
     {% endif %}
   </div>

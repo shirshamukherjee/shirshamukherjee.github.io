@@ -1,103 +1,166 @@
-/* An angular gesture, a plucked string, and a chirp share the same baseline. */
+import { duration, negativePeaks, positivePeaks } from "./autumn-waveform.js";
+
 function animatePortrait() {
   const canvas = document.querySelector(".gesture");
   const button = document.querySelector(".motion-toggle");
-  if (!canvas || !button) return;
-  const context = canvas.getContext("2d");
-  if (!context) return;
+  const ctx = canvas?.getContext("2d");
+  if (!ctx || !button) return;
 
   const portrait = canvas.parentElement;
-  const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let paused = media.matches;
-  let visible = true;
-  let frame = 0;
-  let previous = 0;
-  let seconds = 0;
-  let lean = 0;
-
-  function heightAt(x, t) {
-    const cycle = t / 4;
-    const blend = (1 - Math.cos(Math.PI * (cycle % 1))) / 2;
-    const angle = x * Math.PI * 2;
-    const form = Math.asin(Math.sin(angle * 1.5 + .35)) * .8;
-    const string = Math.sin(angle * 2.1 + t * .72);
-    const chirp = Math.sin(angle * (.9 + 3 * x) - t * .42);
-    const shapes = [form, string, chirp];
-    const mode = Math.floor(cycle) % shapes.length;
-    return shapes[mode] * (1 - blend) + shapes[(mode + 1) % shapes.length] * blend;
-  }
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const turn = 2 * Math.PI;
+  // The recording starts at the foot of the ink silhouette, then runs clockwise.
+  const start = -114 * Math.PI / 180;
+  const points = positivePeaks.map((peak, i) => {
+    const angle = start + turn * i / positivePeaks.length;
+    return { x: Math.cos(angle), y: Math.sin(angle), outer: peak / 255,
+      inner: negativePeaks[i] / 255, high: 0, low: 0 };
+  });
+  let size = 0, pixelRatio = 1, gradient;
+  let playhead = 0, focus = 0, pointerAngle = start, pull = 0, targetPull = 0;
+  let tracking = false, visible = true, paused = motion.matches;
+  let frame = 0, previous = null;
 
   function draw() {
-    const { width, height } = canvas.getBoundingClientRect();
-    if (!width || !height) return;
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
-      canvas.width = Math.round(width * ratio);
-      canvas.height = Math.round(height * ratio);
+    if (!size) return;
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, canvas.width / 2, canvas.height / 2);
+    ctx.clearRect(-size, -size, 2 * size, 2 * size);
+    const radius = size * .425;
+    const pointerX = Math.cos(pointerAngle), pointerY = Math.sin(pointerAngle);
+    const headAngle = start + playhead;
+    const headX = Math.cos(headAngle), headY = Math.sin(headAngle);
+    for (const p of points) {
+      const nearPointer = focus * Math.max(0, p.x * pointerX + p.y * pointerY) ** 12;
+      const nearHead = Math.max(0, p.x * headX + p.y * headY) ** 18;
+      const center = radius + size * pull * nearPointer;
+      const amplitude = size * (.032 + .018 * nearHead + .018 * nearPointer);
+      p.high = center + amplitude * p.outer;
+      p.low = center - amplitude * p.inner;
     }
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    context.clearRect(0, 0, width, height);
-    const gradient = context.createLinearGradient(0, 0, width, 0);
-    gradient.addColorStop(0, "rgba(255,174,140,0)");
-    gradient.addColorStop(.15, "#ffae8c");
-    gradient.addColorStop(.57, "#fff0d8");
-    gradient.addColorStop(.83, "#9ce9ee");
-    gradient.addColorStop(1, "rgba(156,233,238,0)");
-    context.strokeStyle = gradient;
-    for (let strand = 0; strand < 5; strand++) {
-      context.beginPath();
-      context.lineWidth = strand === 2 ? 1.7 : 1;
-      context.globalAlpha = strand === 2 ? .98 : .38;
-      for (let i = 0; i <= 180; i++) {
-        const x = i / 180;
-        const envelope = Math.sin(Math.PI * x);
-        const wave = heightAt(x + strand * .015, seconds);
-        const y = (.68 - x * .12 + envelope * wave * (.24 + lean * .045)
-          + (strand - 2) * .019 * envelope) * height;
-        if (i === 0) context.moveTo(0, y);
-        else context.lineTo(x * width, y);
-      }
-      context.stroke();
+
+    // Draw the positive and negative peak envelopes as the edges of one ribbon.
+    ctx.beginPath();
+    points.forEach((p, i) => {
+      if (i === 0) ctx.moveTo(p.high * p.x, p.high * p.y);
+      else ctx.lineTo(p.high * p.x, p.high * p.y);
+    });
+    ctx.closePath();
+    for (let i = points.length - 1; i >= 0; i--) {
+      const p = points[i];
+      if (i === points.length - 1) ctx.moveTo(p.low * p.x, p.low * p.y);
+      else ctx.lineTo(p.low * p.x, p.low * p.y);
     }
-    context.globalAlpha = 1;
+    ctx.closePath();
+    ctx.fillStyle = ctx.strokeStyle = gradient;
+    ctx.globalAlpha = .22;
+    ctx.fill("evenodd");
+    ctx.globalAlpha = .76;
+    ctx.lineWidth = size < 200 ? .7 : 1.05;
+    ctx.stroke();
+
+    // A tapered trail follows the actual outer peaks, including across the seam.
+    const index = playhead * points.length / turn;
+    const trailLength = Math.floor(points.length * .17);
+    const tip = Math.floor(index);
+    const pointAt = i => points[(i + points.length) % points.length];
+    const a = pointAt(tip), b = pointAt(tip + 1);
+    const tipRadius = a.high + (b.high - a.high) * (index - tip);
+    const x = headX * tipRadius, y = headY * tipRadius;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "#ffdfbf";
+    for (let j = 1; j <= trailLength; j++) {
+      const p = pointAt(tip - trailLength + j - 1), q = pointAt(tip - trailLength + j);
+      const intensity = j / trailLength;
+      ctx.globalAlpha = intensity * intensity;
+      ctx.lineWidth = .75 + 1.6 * intensity;
+      ctx.beginPath();
+      ctx.moveTo(p.x * p.high, p.y * p.high);
+      ctx.lineTo(q.x * q.high, q.y * q.high);
+      if (j === trailLength) ctx.lineTo(x, y);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    const glow = ctx.createRadialGradient(x, y, 0, x, y, size * .028);
+    glow.addColorStop(0, "rgba(255,226,187,.88)");
+    glow.addColorStop(.35, "rgba(255,179,120,.36)");
+    glow.addColorStop(1, "rgba(255,165,112,0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(x - size * .028, y - size * .028, size * .056, size * .056);
+    ctx.beginPath();
+    ctx.fillStyle = "#fff5df";
+    ctx.arc(x, y, Math.max(1.5, size * .005), 0, turn);
+    ctx.fill();
+  }
+
+  function resize() {
+    const bounds = canvas.getBoundingClientRect();
+    size = Math.min(bounds.width, bounds.height);
+    pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(bounds.width * pixelRatio);
+    canvas.height = Math.round(bounds.height * pixelRatio);
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, canvas.width / 2, canvas.height / 2);
+    gradient = ctx.createLinearGradient(-size * .46, 0, size * .46, 0);
+    gradient.addColorStop(0, "#ffab83");
+    gradient.addColorStop(.46, "#ffe7c7");
+    gradient.addColorStop(1, "#8ddde8");
+    draw();
   }
 
   function tick(now) {
-    if (previous && now - previous < 32) {
-      frame = requestAnimationFrame(tick);
-      return;
-    }
-    if (previous) seconds += Math.min((now - previous) / 1000, .1);
-    previous = now;
-    draw();
     frame = requestAnimationFrame(tick);
+    if (previous !== null && now - previous < 30) return;
+    const dt = previous === null ? 0 : Math.min((now - previous) / 1000, .1);
+    previous = now;
+    const ease = 1 - Math.exp(-10 * dt);
+    focus += ((tracking ? 1 : 0) - focus) * ease;
+    pull += (targetPull - pull) * ease;
+    if (tracking) {
+      const delta = pointerAngle - start - playhead;
+      playhead += Math.atan2(Math.sin(delta), Math.cos(delta)) * ease;
+    } else {
+      playhead += turn * dt / duration;
+    }
+    playhead = (playhead + turn) % turn;
+    draw();
   }
 
   function sync() {
     cancelAnimationFrame(frame);
-    previous = 0;
+    previous = null;
     button.toggleAttribute("data-paused", paused);
-    const label = paused ? "Play animation" : "Pause animation";
-    button.setAttribute("aria-label", label);
-    button.title = label;
-    draw();
+    button.title = paused ? "Play animation" : "Pause animation";
+    button.setAttribute("aria-label", button.title);
     if (!paused && visible && !document.hidden) frame = requestAnimationFrame(tick);
   }
 
-  button.hidden = false;
-  button.addEventListener("click", () => { paused = !paused; sync(); });
-  portrait.addEventListener("pointermove", (event) => {
-    if (paused) return;
-    const bounds = portrait.getBoundingClientRect();
-    lean = 2 * (event.clientY - bounds.top) / bounds.height - 1;
-  });
-  portrait.addEventListener("pointerleave", () => { lean = 0; });
-  media.addEventListener("change", () => { paused = media.matches; sync(); });
+  function release() { tracking = false; targetPull = 0; }
+  function follow(event) {
+    if (paused || event.target.closest("a, button")) { release(); return; }
+    const bounds = canvas.getBoundingClientRect();
+    const x = event.clientX - bounds.left - bounds.width / 2;
+    const y = event.clientY - bounds.top - bounds.height / 2;
+    const distance = Math.hypot(x, y) / size;
+    if (!size || distance < .12 || distance > .59) { release(); return; }
+    tracking = true;
+    pointerAngle = Math.atan2(y, x);
+    targetPull = Math.max(-.018, Math.min(.025, (distance - .425) * .3));
+  }
+
+  portrait.addEventListener("pointermove", follow);
+  portrait.addEventListener("pointerdown", follow);
+  portrait.addEventListener("pointerleave", release);
+  portrait.addEventListener("pointercancel", release);
+  portrait.addEventListener("pointerup", event => { if (event.pointerType !== "mouse") release(); });
+  button.addEventListener("click", () => { paused = !paused; release(); sync(); });
+  motion.addEventListener("change", () => { paused = motion.matches; release(); sync(); });
   document.addEventListener("visibilitychange", sync);
-  window.addEventListener("resize", sync);
+  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(portrait);
+  window.addEventListener("resize", resize);
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(portrait);
   }
+  button.hidden = false;
+  resize();
   sync();
 }
 
