@@ -6,16 +6,29 @@
 
 <div itemscope itemtype="http://schema.org/Person">
 
+  {% if page.layout == 'home' %}
+    <div class="form-study" aria-hidden="true"></div>
+  {% endif %}
   <div class="author__avatar">
-    {% if author.avatar contains "://" %}
+    {% if page.layout == 'home' and author.avatar == 'IMG_4520.png' %}
+      <img src="{{ '/images/profile-hero.jpg' | relative_url }}" alt="{{ author.name }}" width="1050" height="1400" fetchpriority="high" />
+    {% elsif author.avatar contains "://" %}
     	<img src="{{ author.avatar }}" alt="{{ author.name }}"  fetchpriority="high" />
     {% else %}
     	<img src="{{ author.avatar | prepend: "/images/" | prepend: base_path }}" class="author__avatar" alt="{{ author.name }}"  fetchpriority="high" />
     {% endif %}
+    {% if page.layout == 'home' %}
+      <canvas class="gesture" width="620" height="380" aria-hidden="true"></canvas>
+      <button class="motion-toggle" type="button" aria-label="Pause animation" title="Pause animation" hidden><span aria-hidden="true"></span></button>
+    {% endif %}
   </div>
 
   <div class="author__content">
-    <h3 class="author__name">{{ author.name }}</h3>
+    {% if page.layout == 'home' %}
+      <h1 class="author__name">{{ author.name }}</h1>
+    {% else %}
+      <h3 class="author__name">{{ author.name }}</h3>
+    {% endif %}
     {% if author.pronouns %}<p class="author__pronouns">{{ author.pronouns }}</p>{% endif %}
     {% if author.bio %}<p class="author__bio">{{ author.bio }}</p>{% endif %}
   </div>
