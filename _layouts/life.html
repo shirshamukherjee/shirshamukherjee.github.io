@@ -1,0 +1,17 @@
+---
+layout: default
+---
+
+<main id="main" class="life-page">
+  <article class="life-essay" aria-labelledby="life-title">
+    <h1 id="life-title">{{ page.title | escape }}</h1>
+    <div class="brush-divider" aria-hidden="true"></div>
+    <div class="life-essay__body">
+      <div class="life-essay__text">
+        {{ content }}
+      </div>
+      <img class="life-essay__art" src="{{ '/images/life-in-motion.webp' | relative_url }}"
+        width="880" height="1100" alt="An ink silhouette pivots across a field of rust-red brushwork.">
+    </div>
+  </article>
+</main>

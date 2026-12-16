@@ -32,7 +32,14 @@
       <h3 class="author__name">{{ author.name }}</h3>
     {% endif %}
     {% if author.pronouns %}<p class="author__pronouns">{{ author.pronouns }}</p>{% endif %}
-    {% if author.bio %}<p class="author__bio">{{ author.bio }}</p>{% endif %}
+    {% if author.bio %}
+      {% if page.layout == 'home' %}
+        {% capture martial_arts_link %}<a href="{{ '/life-beyond-research/' | relative_url }}">martial arts</a>{% endcapture %}
+        <p class="author__bio">{{ author.bio | replace_first: 'martial arts', martial_arts_link }}</p>
+      {% else %}
+        <p class="author__bio">{{ author.bio }}</p>
+      {% endif %}
+    {% endif %}
   </div>
 
   <div class="author__urls-wrapper">

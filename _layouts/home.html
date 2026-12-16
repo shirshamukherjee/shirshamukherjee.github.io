@@ -6,6 +6,7 @@ layout: default
   <section class="home-profile" aria-label="{{ site.author.name }}">
     {% include author-profile.html %}
   </section>
+  <div class="brush-divider" aria-hidden="true"></div>
   <article class="home-story">
     <h2>{{ page.title }}</h2>
     {{ content | replace: '<h1 ', '<h2 ' | replace: '</h1>', '</h2>' }}
