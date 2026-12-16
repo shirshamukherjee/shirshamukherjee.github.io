@@ -14,6 +14,8 @@ Hello! My name is Shirsha Mukherjee. I am a senior at the University of Oklahoma
 
 At the University of Oklahoma, I serve as a student advisor and operations leader with [President's Community Scholars](https://www.ou.edu/pcs), supporting leadership and service programming for first-year students.
 
+<div class="brush-divider" aria-hidden="true"></div>
+
 Research Interests
 ======
 My research experience spans gravitational-wave astrophysics, experimental applied physics and materials science, nanomaterials, and high-energy particle physics. I am currently a member of the LIGO Scientific Collaboration, where I use hierarchical Bayesian inference to study the population properties of binary black hole mergers.
