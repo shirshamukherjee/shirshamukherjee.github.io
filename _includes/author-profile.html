@@ -6,9 +6,6 @@
 
 <div itemscope itemtype="http://schema.org/Person">
 
-  {% if page.layout == 'home' %}
-    <div class="form-study" aria-hidden="true"></div>
-  {% endif %}
   <div class="author__avatar">
     {% if page.layout == 'home' and author.avatar == 'IMG_4520.png' %}
       <img src="{{ '/images/profile-hero.jpg' | relative_url }}" alt="{{ author.name }}" width="1050" height="1400" fetchpriority="high" />
@@ -19,9 +16,9 @@
     {% endif %}
     {% if page.layout == 'home' %}
       <canvas class="gesture" width="480" height="480" aria-hidden="true"></canvas>
-      <a class="portrait-track" href="https://www.deezer.com/track/7163680"
-         aria-label="Listen to ’Tis Autumn by the Nat King Cole Trio on Deezer"
-         title="Waveform from ’Tis Autumn · Nat King Cole Trio">
+      <a class="portrait-track" href="https://open.spotify.com/track/0OFzGWNvMR7qvRsD14dxIT"
+         aria-label="Listen to ’Tis Autumn by the Nat King Cole Trio on Spotify"
+         title="Listen to ’Tis Autumn on Spotify">
         <i class="fas fa-music" aria-hidden="true"></i>
       </a>
       <button class="motion-toggle" type="button" aria-label="Pause animation" title="Pause animation" hidden><span aria-hidden="true"></span></button>

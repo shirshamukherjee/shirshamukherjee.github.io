@@ -81,18 +81,6 @@ a { text-underline-offset: .22em; }
 .home-profile .author__urls a { margin: 0; padding: .25rem 0; color: var(--ice); font-size: .95rem; }
 .home-profile .author__urls a:hover { text-decoration: underline; }
 .social-icons .fa-github { color: var(--muted); }
-.form-study {
-  grid-column: 2; grid-row: 1 / span 2; justify-self: center; position: relative;
-  width: 100%; max-width: 30rem; aspect-ratio: 1/.99; pointer-events: none;
-}
-.form-study::before {
-  content: ''; position: absolute; top: -20.5%; left: 22%; width: 70%; aspect-ratio: 2;
-  background: linear-gradient(126deg, #b5dbe1 10%, #809fb1 40%, #dbab94 76%, transparent);
-  -webkit-mask: url('../../images/ink-form.webp') center / contain no-repeat;
-  mask: url('../../images/ink-form.webp') center / contain no-repeat;
-  clip-path: polygon(0 0, 100% 0, 100% 64%, 19% 64%, 16% 93%, 0 93%);
-  opacity: .68; transform-origin: 14% 88%; transform: rotate(-17deg);
-}
 .home-profile div.author__avatar {
   display: grid; place-items: center; align-self: center; justify-self: center;
   grid-column: 2; grid-row: 1 / span 2; position: relative; isolation: isolate;
