@@ -12,7 +12,7 @@ redirect_from:
 Hello! My name is Shirsha Mukherjee. I am a senior at the University of Oklahoma pursuing a B.S. in Physics with Honors and a B.S. in Mathematics. My research background spans gravitational-wave astrophysics, computational modeling, nanomaterials, and experimental applied physics/materials science. I am preparing to apply to PhD programs in physics and applied physics, with interests in materials, devices, photonics, and quantitative approaches to physical systems.
 
 
-At the University of Oklahoma, I serve as a student advisor and operations leader with [President's Community Scholars](https://www.ou.edu/pcs), supporting leadership and service programming for first-year students.
+At the University of Oklahoma, I serve as a student advisor and operations leader with [President's Community Scholars](https://www.ou.edu/pcs){:.brush-link}, supporting leadership and service programming for first-year students.
 
 <div class="brush-divider" aria-hidden="true"></div>
 
