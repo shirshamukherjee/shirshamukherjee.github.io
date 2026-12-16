@@ -69,6 +69,10 @@ a { text-underline-offset: .22em; }
 }
 .home-profile .author__pronouns { margin: 1.1rem 0; color: var(--ember); font: .9rem/1.4 ui-monospace, Menlo, monospace; }
 .home-profile .author__bio { margin: 1.2rem 0 0; max-width: 36rem; color: #e3e9e9; font-size: clamp(1.04rem,1.35vw,1.18rem); line-height: 1.62; }
+.home-profile .author__bio a {
+  color: inherit; text-decoration: underline; text-decoration-color: var(--ember); text-decoration-thickness: 1px;
+}
+.home-profile .author__bio a:hover { color: var(--ember); }
 .home-profile .author__urls-wrapper { grid-column: 1; grid-row: 2; align-self: start; display: block; margin-top: 1.6rem; cursor: auto; }
 .home-profile .author__urls-wrapper button.btn { display: none; }
 .home-profile .author__urls {
@@ -108,15 +112,58 @@ a { text-underline-offset: .22em; }
 .motion-toggle[hidden] { display: none; }
 .motion-toggle span { width: 9px; height: 12px; border: solid currentColor; border-width: 0 3px; }
 .motion-toggle[data-paused] span { margin-left: 2px; width: 0; height: 0; border-width: 6px 0 6px 9px; border-color: transparent transparent transparent currentColor; }
-.home-story { position: relative; border-top: 1px solid var(--rule); padding: clamp(2.8rem,6vw,5rem) 0; display: flow-root; }
+.brush-divider {
+  position: relative; clear: both; height: 1rem;
+  background: linear-gradient(90deg, rgba(244,188,135,.55), var(--rule) 63%, transparent) left center / 100% 1px no-repeat;
+}
+.brush-divider::before {
+  content: ''; position: absolute; inset: 0 auto 0 0; width: min(62%, 28rem);
+  background:
+    repeating-linear-gradient(178.5deg, transparent 0 1px, rgba(69,47,39,.35) 1px 1.6px, transparent 1.6px 3px),
+    linear-gradient(90deg, #e6a879, #d8b696 33%, rgba(209,165,132,.05) 91%, transparent);
+  clip-path: polygon(0 64%, 3% 38%, 12% 19%, 34% 22%, 53% 33%, 79% 44%, 100% 49%,
+    78% 53%, 55% 62%, 33% 73%, 18% 79%, 7% 68%, 2% 74%);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .brush-divider::before {
+      animation: brush-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+    @keyframes brush-reveal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  }
+}
+.home-story { position: relative; padding: clamp(2.3rem,5vw,4.5rem) 0; display: flow-root; }
+.home-story .brush-divider { margin: clamp(1.5rem,4vw,3.2rem) 0; }
 .home-story h2 {
   clear: both; float: left; width: 32%; margin: 0; padding-right: 1.25rem;
   font: 500 clamp(2.1rem,4.5vw,4rem)/1.04 var(--serif); letter-spacing: -.055em; color: var(--ink);
 }
 .home-story p { width: 62%; margin: 0 0 1.25em auto; color: #d0dce5; line-height: 1.78; }
-.home-story p + h2 { margin-top: 2.3rem; }
-.home-story p + h2 + p { padding-top: 2.3rem; }
 .home-story a { color: var(--ice); }
+
+/* Set the essay in one reading column, with the print alongside on wide screens. */
+#main.life-page { max-width: 75rem; padding: 0 clamp(1.15rem,5vw,4.6rem); }
+.life-essay h1 {
+  margin: 0; max-width: 18ch; color: var(--ink);
+  font: 500 clamp(3.15rem,7.2vw,7rem)/.96 var(--serif);
+  letter-spacing: -.065em; text-wrap: balance;
+}
+.life-essay .brush-divider { margin: clamp(1.1rem,3.8vw,2.7rem) 0 clamp(1.4rem,4vw,3rem); }
+.life-essay__body {
+  display: grid; grid-template-columns: minmax(0,1.58fr) minmax(0,1fr);
+  align-items: start; gap: clamp(2rem,6vw,5.4rem);
+}
+.life-essay__text p { max-width: 65ch; margin: 0 0 1.28em; color: #d0dce5; line-height: 1.78; }
+.life-essay__text p:first-child, .life-essay__text p:last-child {
+  color: var(--ink); font: italic 500 clamp(1.48rem,2.7vw,2.1rem)/1.3 var(--serif);
+}
+.life-essay__text p:last-child { margin-top: 1.2em; color: #f2bd98; }
+.life-essay__art { width: 100%; height: auto; border-radius: .65rem; box-shadow: 0 .8rem 3rem rgba(0,0,0,.27); }
 
 /* Keep archive, conference and article pages comfortable to read over the sky. */
 #main:not(.home) { width: 100%; max-width: 78rem; margin: clamp(1.5rem,4vw,3.5rem) auto 4rem; }
@@ -149,7 +196,8 @@ a { text-underline-offset: .22em; }
   .home-profile .portrait-track { right: 2.15rem; font-size: .8rem; }
   .home-story h2, .home-story p { width: 100%; float: none; }
   .home-story h2 { margin: 0 0 1rem; }
-  .home-story p + h2 + p { padding-top: 0; }
+  .life-essay__body { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+  .life-essay__art { width: min(100%, 26rem); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
