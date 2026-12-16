@@ -9,8 +9,8 @@ function animatePortrait() {
   const portrait = canvas.parentElement;
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const turn = 2 * Math.PI;
-  // The recording starts at the foot of the ink silhouette, then runs clockwise.
-  const start = -114 * Math.PI / 180;
+  // Read the recording clockwise from twelve o’clock.
+  const start = -Math.PI / 2;
   const points = positivePeaks.map((peak, i) => {
     const angle = start + turn * i / positivePeaks.length;
     return { x: Math.cos(angle), y: Math.sin(angle), outer: peak / 255,
