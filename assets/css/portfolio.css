@@ -1,4 +1,12 @@
 /* The star photograph and the author's original portrait anchor the two views. */
+@font-face {
+  font-family: 'Caveat Brush';
+  src: url('../fonts/caveat-brush.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   --ink: #fbf5e8;
@@ -69,10 +77,6 @@ a { text-underline-offset: .22em; }
 }
 .home-profile .author__pronouns { margin: 1.1rem 0; color: var(--ember); font: .9rem/1.4 ui-monospace, Menlo, monospace; }
 .home-profile .author__bio { margin: 1.2rem 0 0; max-width: 36rem; color: #e3e9e9; font-size: clamp(1.04rem,1.35vw,1.18rem); line-height: 1.62; }
-.home-profile .author__bio a {
-  color: inherit; text-decoration: underline; text-decoration-color: var(--ember); text-decoration-thickness: 1px;
-}
-.home-profile .author__bio a:hover { color: var(--ember); }
 .home-profile .author__urls-wrapper { grid-column: 1; grid-row: 2; align-self: start; display: block; margin-top: 1.6rem; cursor: auto; }
 .home-profile .author__urls-wrapper button.btn { display: none; }
 .home-profile .author__urls {
@@ -145,6 +149,20 @@ a { text-underline-offset: .22em; }
 }
 .home-story p { width: 62%; margin: 0 0 1.25em auto; color: #d0dce5; line-height: 1.78; }
 .home-story a { color: var(--ice); }
+#main.home .brush-link {
+  color: #ffd0ad;
+  font-family: 'Caveat Brush', var(--serif);
+  font-size: 1.21em;
+  line-height: 1;
+  text-decoration: underline;
+  text-decoration-color: var(--ember);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .15em;
+}
+#main.home .brush-link:hover, #main.home .brush-link:focus-visible {
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+}
 
 /* Set the essay in one reading column, with the print alongside on wide screens. */
 #main.life-page { max-width: 75rem; padding: 0 clamp(1.15rem,5vw,4.6rem); }

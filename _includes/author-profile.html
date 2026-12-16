@@ -34,7 +34,7 @@
     {% if author.pronouns %}<p class="author__pronouns">{{ author.pronouns }}</p>{% endif %}
     {% if author.bio %}
       {% if page.layout == 'home' %}
-        {% capture martial_arts_link %}<a href="{{ '/life-beyond-research/' | relative_url }}">martial arts</a>{% endcapture %}
+        {% capture martial_arts_link %}<a class="brush-link" href="{{ '/life-beyond-research/' | relative_url }}">martial arts</a>{% endcapture %}
         <p class="author__bio">{{ author.bio | replace_first: 'martial arts', martial_arts_link }}</p>
       {% else %}
         <p class="author__bio">{{ author.bio }}</p>
