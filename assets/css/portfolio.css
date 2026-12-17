@@ -164,24 +164,84 @@ a { text-underline-offset: .22em; }
   text-decoration-thickness: 2px;
 }
 
-/* Set the essay in one reading column, with the print alongside on wide screens. */
-#main.life-page { max-width: 75rem; padding: 0 clamp(1.15rem,5vw,4.6rem); }
+/* Set both ink prints on the same warm paper against the site's night sky. */
+#main.life-page { padding-inline: clamp(1.2rem,5vw,4.25rem); }
+.life-essay {
+  --print-paper: #f3efe5;
+  padding-block: clamp(.6rem,2.6vw,2.4rem) clamp(.65rem,3vw,2.65rem);
+  color: var(--ink);
+}
+.life-essay__header { text-align: center; margin-bottom: clamp(1.6rem,4vw,3.4rem); }
+.life-essay__header p {
+  margin: 0 0 .8rem;
+  color: var(--ember);
+  font-size: clamp(.69rem,1.3vw,.85rem);
+  font-weight: 600;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
 .life-essay h1 {
-  margin: 0; max-width: 18ch; color: var(--ink);
-  font: 500 clamp(3.15rem,7.2vw,7rem)/.96 var(--serif);
-  letter-spacing: -.065em; text-wrap: balance;
+  margin: 0;
+  font: 600 clamp(3rem,7vw,5.75rem)/.99 var(--serif);
+  letter-spacing: -.06em;
+  text-wrap: balance;
 }
-.life-essay .brush-divider { margin: clamp(1.1rem,3.8vw,2.7rem) 0 clamp(1.4rem,4vw,3rem); }
-.life-essay__body {
-  display: grid; grid-template-columns: minmax(0,1.58fr) minmax(0,1fr);
-  align-items: start; gap: clamp(2rem,6vw,5.4rem);
+.life-essay__header::after {
+  content: '';
+  display: block;
+  width: clamp(3.1rem,9vw,6.4rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ember), transparent);
+  margin: clamp(1.15rem,2.8vw,2.1rem) auto 0;
 }
-.life-essay__text p { max-width: 65ch; margin: 0 0 1.28em; color: #d0dce5; line-height: 1.78; }
-.life-essay__text p:first-child, .life-essay__text p:last-child {
-  color: var(--ink); font: italic 500 clamp(1.48rem,2.7vw,2.1rem)/1.3 var(--serif);
+.life-essay__spread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: clamp(2rem,5.5vw,5rem);
+  align-items: start;
 }
-.life-essay__text p:last-child { margin-top: 1.2em; color: #f2bd98; }
-.life-essay__art { width: 100%; height: auto; border-radius: .65rem; box-shadow: 0 .8rem 3rem rgba(0,0,0,.27); }
+.life-essay__section {
+  display: grid;
+  gap: clamp(1.5rem,3vw,2.65rem);
+}
+.life-essay__art {
+  display: block;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #f5c28d52;
+  border-radius: .7rem;
+  background-color: var(--print-paper);
+  box-shadow: 0 .75rem 2rem #070e1866;
+}
+.life-essay__art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(1) brightness(1.05);
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent),
+    linear-gradient(to bottom, transparent, black 3%, black 97%, transparent);
+  mask-composite: intersect;
+}
+.life-essay__text h2 {
+  margin: 0 0 .78em;
+  font: 600 clamp(1.95rem,3.1vw,2.8rem)/1.06 var(--serif);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.life-essay__text p { max-width: 60ch; margin: 0 0 1em; color: #d0dce5; line-height: 1.66; }
+.life-essay__text p:last-child { margin-bottom: 0; }
+.life-essay__section:first-of-type .life-essay__text p:first-of-type,
+.life-essay__section:last-of-type .life-essay__text p:last-child {
+  color: var(--ember);
+  font: italic 500 clamp(1.35rem,1.85vw,1.72rem)/1.35 var(--serif);
+}
+.life-essay__credit {
+  margin: clamp(2rem,5vw,3.75rem) 0 0;
+  color: #a3b3bf;
+  font: italic .86rem/1.45 var(--serif);
+  text-align: center;
+}
 
 /* Keep archive, conference and article pages comfortable to read over the sky. */
 #main:not(.home) { width: 100%; max-width: 78rem; margin: clamp(1.5rem,4vw,3.5rem) auto 4rem; }
@@ -214,8 +274,16 @@ a { text-underline-offset: .22em; }
   .home-profile .portrait-track { right: 2.15rem; font-size: .8rem; }
   .home-story h2, .home-story p { width: 100%; float: none; }
   .home-story h2 { margin: 0 0 1rem; }
-  .life-essay__body { grid-template-columns: minmax(0,1fr); gap: 1rem; }
-  .life-essay__art { width: min(100%, 26rem); }
+  .life-essay__spread {
+    grid-template-columns: minmax(0,1fr);
+    max-width: 35rem;
+    margin-inline: auto;
+    gap: 2.2rem;
+  }
+  .life-essay__section + .life-essay__section {
+    padding-top: 2.2rem;
+    border-top: 1px solid var(--rule);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
