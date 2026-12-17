@@ -1,17 +1,38 @@
 ---
 layout: default
 ---
+{% assign passages = content | split: '<!-- essay-break -->' %}
 
 <main id="main" class="life-page">
   <article class="life-essay" aria-labelledby="life-title">
-    <h1 id="life-title">{{ page.title | escape }}</h1>
-    <div class="brush-divider" aria-hidden="true"></div>
-    <div class="life-essay__body">
-      <div class="life-essay__text">
-        {{ content }}
-      </div>
-      <img class="life-essay__art" src="{{ '/images/life-in-motion.webp' | relative_url }}"
-        width="880" height="1100" alt="An ink silhouette pivots across a field of rust-red brushwork.">
+    <header class="life-essay__header">
+      <p>{{ page.title | escape }}</p>
+      <h1 id="life-title">Martial Arts</h1>
+    </header>
+
+    <div class="life-essay__spread">
+      <section class="life-essay__section" aria-labelledby="life-rhythm">
+        <a class="life-essay__art" href="{{ '/images/sweeping-calligraphy.webp' | relative_url }}" aria-label="View Sweeping Calligraphy at full size">
+          <img src="{{ '/images/sweeping-calligraphy.webp' | relative_url }}"
+            width="1536" height="1024" alt="A martial artist holds a raised kick inside a broad crescent of black ink.">
+        </a>
+        <div class="life-essay__text">
+          <h2 id="life-rhythm">Rhythm &amp; Form</h2>
+          {{ passages[0] }}
+        </div>
+      </section>
+
+      <section class="life-essay__section" aria-labelledby="life-expression">
+        <div class="life-essay__text">
+          <h2 id="life-expression">Freedom &amp; Expression</h2>
+          {{ passages[1] }}
+        </div>
+        <a class="life-essay__art" href="{{ '/images/dissolve.webp' | relative_url }}" aria-label="View Dissolve at full size">
+          <img src="{{ '/images/dissolve.webp' | relative_url }}" loading="lazy"
+            width="1620" height="971" alt="Seen from behind, a martial artist extends a kick that merges into a rising diagonal ink stroke.">
+        </a>
+      </section>
     </div>
+    <p class="life-essay__credit">Ink illustrations based on my own martial arts footage</p>
   </article>
 </main>
